@@ -1,8 +1,13 @@
 import json
+from pathlib import Path
+
+# Gets the exact folder where save_system.py is saved
+BASE_DIR = Path(__file__).parent
+SAVE_PATH = BASE_DIR / "player.json"
 
 def load_game():
     try:
-        with open("player.json", "r") as file:
+        with open(SAVE_PATH, "r") as file:
             loaded_data = json.load(file)
             print("📂 Game loaded successfully from JSON!")
             return loaded_data
@@ -28,6 +33,7 @@ def load_game():
         }
 
 def save_game(game_state):
-    with open("player.json", "w") as file:
+    with open(SAVE_PATH, "w") as file:
         json.dump(game_state, file, indent=4)
-    print("💾 Game saved successfully to JSON!")
+    print(f"💾 Game saved successfully to {SAVE_PATH}!")
+
